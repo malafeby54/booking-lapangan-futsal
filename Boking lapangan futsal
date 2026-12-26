@@ -1,0 +1,228 @@
+#include <iostream>
+using namespace std;
+
+// CLASS INDUK
+class SistemFutsal {
+public:
+    void informasi() {
+        cout << "SISTEM BOOKING LAPANGAN FUTSAL\n";
+    }
+};
+
+// class TURUNAN 1 PELANGGAN
+class Pelanggan : public SistemFutsal {
+public:
+    string nama;
+
+    void inputPelanggan() {
+        cout << "Masukkan nama pelanggan: ";
+        getline(cin, nama);
+    }
+
+    void tampilPelanggan() {
+        cout << "Nama Pelanggan : " << nama << endl;
+    }
+};
+
+// class TURUNAN 2 BOOKING
+class Booking : public SistemFutsal {
+public:
+    Pelanggan pelanggan; // RELASI DENGAN PELANGGAN
+
+    // TAMBAHAN MEMBER
+    int member;
+    int diskon;
+    int totalBooking;
+
+    void inputMember() {
+        cout << "Jenis Pelanggan:\n";
+        cout << "1. Member (Diskon 10%)\n";
+        cout << "2. Non Member\n";
+        cout << "Pilih: ";
+        cin >> member;
+    }
+
+    void hitungDiskon(int harga) {
+        if (member == 1) {
+            diskon = (harga / 300000) * 30000;
+        }
+        else {
+            diskon = 0;
+        }
+
+        totalBooking = harga - diskon;
+    }
+
+    void tampilMember() {
+        if (member == 1) {
+            cout << "Status Member  : Member\n";
+        }
+        else {
+            cout << "Status Member  : Non Member\n";
+        }
+
+        cout << "Diskon         : Rp" << diskon << endl;
+    }
+
+    void tampilBooking() {
+        cout << "Status Booking : Berhasil\n";
+    }
+};
+
+// class TURUNAN 3 LAPANGAN
+class Lapangan : public SistemFutsal {
+public:
+    int nomor;
+
+    void inputLapangan() {
+        cout << "Pilih nomor lapangan (1-3): ";
+        cin >> nomor;
+    }
+
+    void tampilLapangan() {
+        cout << "Nomor Lapangan : " << nomor << endl;
+    }
+};
+
+// class TURUNAN 4 JAM DAN HARGA
+class JamHarga : public SistemFutsal {
+public:
+    int jam;
+    int harga = 300000;
+    int total;
+
+    void inputJam() {
+        cout << "Pilih durasi (1 atau 2 jam): ";
+        cin >> jam;
+
+        if (jam == 1 || jam == 2) {
+            total = jam * harga;
+        }
+        else {
+            jam = 0;
+            total = 0;
+        }
+    }
+
+    void tampilHarga() {
+        cout << "Durasi Booking : " << jam << " jam\n";
+        cout << "Harga Per Jam  : Rp" << harga << endl;
+        cout << "Harga Booking  : Rp" << total << endl;
+
+        if (jam == 2) {
+            cout << "Bonus          : Gratis 1 Kardus Air\n";
+        }
+    }
+};
+
+// class TURUNAN 5 PARKIR
+class Parkir : public SistemFutsal {
+public:
+    string kendaraan;
+    int hargaParkir;
+
+    void inputParkir() {
+        cout << "Jenis kendaraan (Motor/Mobil): ";
+        cin >> kendaraan;
+
+        if (kendaraan == "Motor" || kendaraan == "motor") {
+            hargaParkir = 2000;
+        }
+        else if (kendaraan == "Mobil" || kendaraan == "mobil") {
+            hargaParkir = 5000;
+        }
+        else {
+            hargaParkir = -1;
+        }
+    }
+
+    void tampilParkir() {
+        cout << "Kendaraan      : " << kendaraan << endl;
+        cout << "Biaya Parkir   : Rp" << hargaParkir << endl;
+    }
+};
+
+// PROGRAM UTAMA
+int main() {
+
+    Pelanggan p;
+    Booking b;
+    Lapangan l;
+    JamHarga j;
+    Parkir k;
+
+    cout << "=================================\n";
+    p.informasi();
+    cout << "=================================\n";
+
+    // INPUT DATA PELANGGAN
+    p.inputPelanggan();
+
+    // TAMBAHAN INPUT MEMBER
+    b.inputMember();
+
+    if (b.member != 1 && b.member != 2) {
+        cout << "Pilihan member tidak valid!\n";
+        return 0;
+    }
+
+    // INPUT LAPANGAN
+    l.inputLapangan();
+
+    // INPUT JAM BOOKING
+    j.inputJam();
+
+    if (j.jam == 0) {
+        cout << "Durasi tidak valid!\n";
+        return 0;
+    }
+
+    // INPUT PARKIR
+    k.inputParkir();
+
+    if (k.hargaParkir == -1) {
+        cout << "Jenis kendaraan tidak valid!\n";
+        return 0;
+    }
+
+    // RELASI PELANGGAN DENGAN BOOKING
+    b.pelanggan.nama = p.nama;
+
+    // TAMBAHAN PERHITUNGAN DISKON
+    b.hitungDiskon(j.total);
+
+    // TOTAL PEMBAYARAN
+    int totalPembayaran =
+        b.totalBooking + k.hargaParkir;
+
+    // CETAK STRUK
+    cout << "\n=================================\n";
+    cout << "       STRUK BOOKING FUTSAL\n";
+    cout << "=================================\n";
+
+    b.pelanggan.tampilPelanggan();
+
+    // TAMBAHAN TAMPILAN MEMBER
+    b.tampilMember();
+
+    l.tampilLapangan();
+    j.tampilHarga();
+
+    // TAMBAHAN HARGA SETELAH DISKON
+    cout << "Harga Setelah Diskon: Rp"
+         << b.totalBooking << endl;
+
+    k.tampilParkir();
+
+    cout << "---------------------------------\n";
+    cout << "Total Pembayaran: Rp"
+         << totalPembayaran << endl;
+
+    b.tampilBooking();
+
+    cout << "=================================\n";
+    cout << "       TERIMA KASIH!\n";
+    cout << "=================================\n";
+
+    return 0;
+}
